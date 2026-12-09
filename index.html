@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pomodoro</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="app.js"></script>
+</head>
+<body data-theme="dark" data-mode="focus" data-noise="idle">
+  <div class="ambient-glow" aria-hidden="true"></div>
+
+  <div class="app-shell">
+    <header class="top-bar">
+      <div class="brand">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span class="brand-name">Pomodoro</span>
+      </div>
+
+      <div class="top-actions">
+        <button
+          id="whitenoise-toggle-btn"
+          class="icon-btn"
+          type="button"
+          aria-label="Odakta beyaz gürültü"
+          aria-pressed="true"
+          title="Beyaz gürültü açık"
+        >
+          <svg class="icon-noise-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true">
+            <line x1="4" y1="10" x2="4" y2="14"></line>
+            <line x1="8" y1="7" x2="8" y2="17"></line>
+            <line x1="12" y1="4" x2="12" y2="20"></line>
+            <line x1="16" y1="7" x2="16" y2="17"></line>
+            <line x1="20" y1="10" x2="20" y2="14"></line>
+          </svg>
+          <svg class="icon-noise-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true">
+            <line x1="4" y1="10" x2="4" y2="14"></line>
+            <line x1="8" y1="8" x2="8" y2="16"></line>
+            <line x1="12" y1="6" x2="12" y2="18"></line>
+            <line x1="16" y1="8" x2="16" y2="16"></line>
+            <line x1="20" y1="10" x2="20" y2="14"></line>
+            <line x1="3" y1="21" x2="21" y2="3"></line>
+          </svg>
+        </button>
+
+        <button
+          id="sound-toggle-btn"
+          class="icon-btn"
+          type="button"
+          aria-label="Ses açık/kapalı"
+          aria-pressed="true"
+          title="Ses açık"
+        >
+          <svg class="icon-sound-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M11 5L6 9H2v6h4l5 4V5z"></path>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+          </svg>
+          <svg class="icon-sound-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M11 5L6 9H2v6h4l5 4V5z"></path>
+            <line x1="23" y1="9" x2="17" y2="15"></line>
+            <line x1="17" y1="9" x2="23" y2="15"></line>
+          </svg>
+        </button>
+
+        <button
+          id="theme-toggle-btn"
+          class="icon-btn"
+          type="button"
+          aria-label="Açık/Koyu tema"
+          title="Tema değiştir"
+        >
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2"></path>
+            <path d="M12 20v2"></path>
+            <path d="m4.93 4.93 1.41 1.41"></path>
+            <path d="m17.66 17.66 1.41 1.41"></path>
+            <path d="M2 12h2"></path>
+            <path d="M20 12h2"></path>
+            <path d="m6.34 17.66-1.41 1.41"></path>
+            <path d="m19.07 4.93-1.41 1.41"></path>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+          </svg>
+        </button>
+
+        <button
+          id="settings-btn"
+          class="icon-btn"
+          type="button"
+          aria-label="Ayarlar"
+          title="Ayarlar"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <main class="card">
+      <div class="mode-switcher" role="tablist" aria-label="Pomodoro modları">
+        <button class="mode-tab is-active" type="button" role="tab" data-mode="focus" aria-selected="true">Odak</button>
+        <button class="mode-tab" type="button" role="tab" data-mode="short" aria-selected="false">Kısa Mola</button>
+        <button class="mode-tab" type="button" role="tab" data-mode="long" aria-selected="false">Uzun Mola</button>
+      </div>
+
+      <div class="timer-stage">
+        <svg class="timer-ring" viewBox="0 0 280 280" aria-hidden="true">
+          <circle class="ring-track" cx="140" cy="140" r="124"></circle>
+          <circle id="ring-progress" class="ring-progress" cx="140" cy="140" r="124"></circle>
+        </svg>
+
+        <div class="timer-overlay">
+          <time id="timer-display" class="timer-display" aria-live="off">25:00</time>
+          <p id="timer-status" class="timer-status">Odaklanma zamanı</p>
+        </div>
+      </div>
+
+      <div class="controls">
+        <button
+          id="reset-btn"
+          class="secondary-btn"
+          type="button"
+          aria-label="Sıfırla"
+          title="Sıfırla (R)"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 12a9 9 0 1 0 3-6.7L3 8"></path>
+            <path d="M3 3v5h5"></path>
+          </svg>
+        </button>
+
+        <button id="toggle-btn" class="primary-btn" type="button">Başlat</button>
+
+        <button
+          id="skip-btn"
+          class="secondary-btn"
+          type="button"
+          aria-label="Sonraki aşamaya geç"
+          title="Atla"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="5 4 15 12 5 20 5 4"></polygon>
+            <line x1="19" y1="5" x2="19" y2="19"></line>
+          </svg>
+        </button>
+      </div>
+
+      <footer class="session-footer">
+        <div id="cycle-dots" class="cycle-dots" aria-label="Uzun mola döngüsü">
+          <span class="cycle-dot"></span>
+          <span class="cycle-dot"></span>
+          <span class="cycle-dot"></span>
+          <span class="cycle-dot"></span>
+        </div>
+        <span id="today-count" class="today-count">Bugün 0 odak</span>
+      </footer>
+    </main>
+
+    <p class="shortcut-hint">Boşluk: Başlat/Duraklat · R: Sıfırla</p>
+  </div>
+
+  <div
+    id="settings-modal"
+    class="modal-backdrop"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="settings-title"
+    hidden
+  >
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="settings-title" class="modal-title">Ayarlar</h2>
+        <button id="modal-close-btn" class="icon-btn icon-btn-sm" type="button" aria-label="Kapat">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <form id="settings-form" class="modal-form">
+        <div class="field-grid">
+          <label class="field">
+            <span class="field-label">Odak (dk)</span>
+            <input id="input-focus" type="number" min="1" max="120" value="25" required>
+          </label>
+          <label class="field">
+            <span class="field-label">Kısa Mola (dk)</span>
+            <input id="input-short" type="number" min="1" max="60" value="5" required>
+          </label>
+          <label class="field">
+            <span class="field-label">Uzun Mola (dk)</span>
+            <input id="input-long" type="number" min="1" max="60" value="15" required>
+          </label>
+        </div>
+
+        <div class="toggle-list">
+          <label class="toggle-row" for="input-autostart">
+            <span class="toggle-label">Sonraki oturumu otomatik başlat</span>
+            <span class="switch">
+              <input id="input-autostart" type="checkbox">
+              <span class="switch-track"></span>
+            </span>
+          </label>
+
+          <label class="toggle-row" for="input-sound">
+            <span class="toggle-label">Bitiş sesi</span>
+            <span class="switch">
+              <input id="input-sound" type="checkbox" checked>
+              <span class="switch-track"></span>
+            </span>
+          </label>
+
+          <label class="toggle-row" for="input-whitenoise">
+            <span class="toggle-label">Odakta beyaz gürültü</span>
+            <span class="switch">
+              <input id="input-whitenoise" type="checkbox" checked>
+              <span class="switch-track"></span>
+            </span>
+          </label>
+
+          <div id="whitenoise-volume-row" class="range-row">
+            <div class="range-header">
+              <label class="toggle-label" for="input-whitenoise-volume">Beyaz gürültü seviyesi</label>
+              <span id="whitenoise-volume-value" class="range-value">45%</span>
+            </div>
+            <input id="input-whitenoise-volume" class="range-input" type="range" min="5" max="100" step="5" value="45">
+          </div>
+        </div>
+
+        <div class="modal-actions">
+          <button id="defaults-btn" class="ghost-btn" type="button">Varsayılanlar</button>
+          <div class="modal-actions-right">
+            <button id="cancel-btn" class="ghost-btn" type="button">İptal</button>
+            <button class="primary-btn primary-btn-sm" type="submit">Kaydet</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+</body>
+</html>
